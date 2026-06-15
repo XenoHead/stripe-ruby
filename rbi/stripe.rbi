@@ -31013,6 +31013,20 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Blik < ::Stripe::StripeObject
+        # Date at which the mandate expires.
+        sig { returns(T.nilable(Integer)) }
+        def expires_after; end
+        # Type of the mandate.
+        sig { returns(String) }
+        def type; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Card < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -31226,6 +31240,9 @@ module Stripe
       # Attribute for field bacs_debit
       sig { returns(T.nilable(BacsDebit)) }
       def bacs_debit; end
+      # Attribute for field blik
+      sig { returns(T.nilable(Blik)) }
+      def blik; end
       # Attribute for field card
       sig { returns(T.nilable(Card)) }
       def card; end
@@ -31283,6 +31300,7 @@ module Stripe
           amazon_pay: AmazonPay,
           au_becs_debit: AuBecsDebit,
           bacs_debit: BacsDebit,
+          blik: Blik,
           card: Card,
           cashapp: Cashapp,
           kakao_pay: KakaoPay,
@@ -219824,18 +219842,28 @@ module Stripe
     def limit; end
     sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
     def limit=(_limit); end
+    # Only return refunds for the PaymentAttemptRecord specified by this ID.
+    sig { returns(T.nilable(String)) }
+    def payment_attempt_record; end
+    sig { params(_payment_attempt_record: T.nilable(String)).returns(T.nilable(String)) }
+    def payment_attempt_record=(_payment_attempt_record); end
     # Only return refunds for the PaymentIntent specified by this ID.
     sig { returns(T.nilable(String)) }
     def payment_intent; end
     sig { params(_payment_intent: T.nilable(String)).returns(T.nilable(String)) }
     def payment_intent=(_payment_intent); end
+    # Only return refunds for the PaymentRecord specified by this ID.
+    sig { returns(T.nilable(String)) }
+    def payment_record; end
+    sig { params(_payment_record: T.nilable(String)).returns(T.nilable(String)) }
+    def payment_record=(_payment_record); end
     # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
     sig { returns(T.nilable(String)) }
     def starting_after; end
     sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
     def starting_after=(_starting_after); end
     sig {
-      params(charge: T.nilable(String), created: T.nilable(T.any(::Stripe::RefundListParams::Created, Integer)), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), payment_intent: T.nilable(String), starting_after: T.nilable(String)).void
+      params(charge: T.nilable(String), created: T.nilable(T.any(::Stripe::RefundListParams::Created, Integer)), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), payment_attempt_record: T.nilable(String), payment_intent: T.nilable(String), payment_record: T.nilable(String), starting_after: T.nilable(String)).void
      }
     def initialize(
       charge: nil,
@@ -219843,7 +219871,9 @@ module Stripe
       ending_before: nil,
       expand: nil,
       limit: nil,
+      payment_attempt_record: nil,
       payment_intent: nil,
+      payment_record: nil,
       starting_after: nil
     ); end
   end
