@@ -10835,9 +10835,9 @@ module Stripe
       end
       class Card < ::Stripe::StripeObject
         class AccountFunding < ::Stripe::StripeObject
-          # The transaction type of the card transaction. One of `account_funding` or `purchase`.
-          sig { returns(T.nilable(String)) }
-          def processed_transaction_type; end
+          # Indicates whether or not this charge is a funding transaction.
+          sig { returns(String) }
+          def status; end
           def self.inner_class_types
             @inner_class_types = {}
           end

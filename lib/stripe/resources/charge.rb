@@ -491,8 +491,8 @@ module Stripe
 
       class Card < ::Stripe::StripeObject
         class AccountFunding < ::Stripe::StripeObject
-          # The transaction type of the card transaction. One of `account_funding` or `purchase`.
-          attr_reader :processed_transaction_type
+          # Indicates whether or not this charge is a funding transaction.
+          attr_reader :status
 
           def self.inner_class_types
             @inner_class_types = {}
