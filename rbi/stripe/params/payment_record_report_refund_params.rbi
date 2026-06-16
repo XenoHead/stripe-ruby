@@ -92,6 +92,11 @@ module Stripe
       params(_processor_details: ::Stripe::PaymentRecordReportRefundParams::ProcessorDetails).returns(::Stripe::PaymentRecordReportRefundParams::ProcessorDetails)
      }
     def processor_details=(_processor_details); end
+    # A key to group refunds together.
+    sig { returns(T.nilable(String)) }
+    def refund_group; end
+    sig { params(_refund_group: T.nilable(String)).returns(T.nilable(String)) }
+    def refund_group=(_refund_group); end
     # Information about the payment attempt refund.
     sig { returns(T.nilable(::Stripe::PaymentRecordReportRefundParams::Refunded)) }
     def refunded; end
@@ -100,7 +105,7 @@ module Stripe
      }
     def refunded=(_refunded); end
     sig {
-      params(amount: T.nilable(::Stripe::PaymentRecordReportRefundParams::Amount), expand: T.nilable(T::Array[String]), initiated_at: T.nilable(Integer), metadata: T.nilable(T.any(String, T::Hash[String, String])), outcome: String, processor_details: ::Stripe::PaymentRecordReportRefundParams::ProcessorDetails, refunded: T.nilable(::Stripe::PaymentRecordReportRefundParams::Refunded)).void
+      params(amount: T.nilable(::Stripe::PaymentRecordReportRefundParams::Amount), expand: T.nilable(T::Array[String]), initiated_at: T.nilable(Integer), metadata: T.nilable(T.any(String, T::Hash[String, String])), outcome: String, processor_details: ::Stripe::PaymentRecordReportRefundParams::ProcessorDetails, refund_group: T.nilable(String), refunded: T.nilable(::Stripe::PaymentRecordReportRefundParams::Refunded)).void
      }
     def initialize(
       amount: nil,
@@ -109,6 +114,7 @@ module Stripe
       metadata: nil,
       outcome: nil,
       processor_details: nil,
+      refund_group: nil,
       refunded: nil
     ); end
   end

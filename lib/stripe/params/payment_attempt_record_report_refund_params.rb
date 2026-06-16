@@ -55,6 +55,8 @@ module Stripe
     attr_accessor :outcome
     # Processor information for this refund.
     attr_accessor :processor_details
+    # A key to group refunds together.
+    attr_accessor :refund_group
     # Information about the payment attempt refund.
     attr_accessor :refunded
 
@@ -65,6 +67,7 @@ module Stripe
       metadata: nil,
       outcome: nil,
       processor_details: nil,
+      refund_group: nil,
       refunded: nil
     )
       @amount = amount
@@ -73,6 +76,7 @@ module Stripe
       @metadata = metadata
       @outcome = outcome
       @processor_details = processor_details
+      @refund_group = refund_group
       @refunded = refunded
     end
   end
