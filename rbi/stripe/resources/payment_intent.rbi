@@ -3988,6 +3988,20 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class TransactionVerificationOptions < ::Stripe::StripeObject
+          # The network on which the transaction was submitted.
+          sig { returns(T.nilable(String)) }
+          def network; end
+          # The hash of the onchain transaction to verify.
+          sig { returns(T.nilable(String)) }
+          def transaction_hash; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Attribute for field deposit_options
         sig { returns(T.nilable(DepositOptions)) }
         def deposit_options; end
@@ -4003,8 +4017,14 @@ module Stripe
         # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
         sig { returns(T.nilable(String)) }
         def setup_future_usage; end
+        # Attribute for field transaction_verification_options
+        sig { returns(T.nilable(TransactionVerificationOptions)) }
+        def transaction_verification_options; end
         def self.inner_class_types
-          @inner_class_types = {deposit_options: DepositOptions}
+          @inner_class_types = {
+            deposit_options: DepositOptions,
+            transaction_verification_options: TransactionVerificationOptions,
+          }
         end
         def self.field_remappings
           @field_remappings = {}

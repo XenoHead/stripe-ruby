@@ -3744,6 +3744,21 @@ module Stripe
             @field_remappings = {}
           end
         end
+
+        class TransactionVerificationOptions < ::Stripe::StripeObject
+          # The network on which the transaction was submitted.
+          attr_reader :network
+          # The hash of the onchain transaction to verify.
+          attr_reader :transaction_hash
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Attribute for field deposit_options
         attr_reader :deposit_options
         # The mode of the crypto payment.
@@ -3756,9 +3771,14 @@ module Stripe
         #
         # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
         attr_reader :setup_future_usage
+        # Attribute for field transaction_verification_options
+        attr_reader :transaction_verification_options
 
         def self.inner_class_types
-          @inner_class_types = { deposit_options: DepositOptions }
+          @inner_class_types = {
+            deposit_options: DepositOptions,
+            transaction_verification_options: TransactionVerificationOptions,
+          }
         end
 
         def self.field_remappings

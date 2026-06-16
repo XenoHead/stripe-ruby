@@ -5675,6 +5675,20 @@ module Stripe
           sig { params(networks: T::Array[String], static_address: T.nilable(T::Boolean)).void }
           def initialize(networks: nil, static_address: nil); end
         end
+        class TransactionVerificationOptions < ::Stripe::RequestParams
+          # The network on which the transaction was submitted.
+          sig { returns(String) }
+          def network; end
+          sig { params(_network: String).returns(String) }
+          def network=(_network); end
+          # The hash of the onchain transaction to verify.
+          sig { returns(String) }
+          def transaction_hash; end
+          sig { params(_transaction_hash: String).returns(String) }
+          def transaction_hash=(_transaction_hash); end
+          sig { params(network: String, transaction_hash: String).void }
+          def initialize(network: nil, transaction_hash: nil); end
+        end
         # Specific configuration for this PaymentIntent when the mode is `deposit`.
         sig {
           returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::DepositOptions))
@@ -5702,10 +5716,24 @@ module Stripe
         def setup_future_usage; end
         sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
         def setup_future_usage=(_setup_future_usage); end
+        # Specific configuration for this PaymentIntent when the mode is `transaction_verification`.
         sig {
-          params(deposit_options: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::DepositOptions), mode: T.nilable(String), setup_future_usage: T.nilable(String)).void
+          returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::TransactionVerificationOptions))
          }
-        def initialize(deposit_options: nil, mode: nil, setup_future_usage: nil); end
+        def transaction_verification_options; end
+        sig {
+          params(_transaction_verification_options: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::TransactionVerificationOptions)).returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::TransactionVerificationOptions))
+         }
+        def transaction_verification_options=(_transaction_verification_options); end
+        sig {
+          params(deposit_options: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::DepositOptions), mode: T.nilable(String), setup_future_usage: T.nilable(String), transaction_verification_options: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto::TransactionVerificationOptions)).void
+         }
+        def initialize(
+          deposit_options: nil,
+          mode: nil,
+          setup_future_usage: nil,
+          transaction_verification_options: nil
+        ); end
       end
       class CustomerBalance < ::Stripe::RequestParams
         class BankTransfer < ::Stripe::RequestParams

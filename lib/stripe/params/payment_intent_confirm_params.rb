@@ -3695,6 +3695,18 @@ module Stripe
             @static_address = static_address
           end
         end
+
+        class TransactionVerificationOptions < ::Stripe::RequestParams
+          # The network on which the transaction was submitted.
+          attr_accessor :network
+          # The hash of the onchain transaction to verify.
+          attr_accessor :transaction_hash
+
+          def initialize(network: nil, transaction_hash: nil)
+            @network = network
+            @transaction_hash = transaction_hash
+          end
+        end
         # Specific configuration for this PaymentIntent when the mode is `deposit`.
         attr_accessor :deposit_options
         # The mode of the crypto payment.
@@ -3709,11 +3721,19 @@ module Stripe
         #
         # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
         attr_accessor :setup_future_usage
+        # Specific configuration for this PaymentIntent when the mode is `transaction_verification`.
+        attr_accessor :transaction_verification_options
 
-        def initialize(deposit_options: nil, mode: nil, setup_future_usage: nil)
+        def initialize(
+          deposit_options: nil,
+          mode: nil,
+          setup_future_usage: nil,
+          transaction_verification_options: nil
+        )
           @deposit_options = deposit_options
           @mode = mode
           @setup_future_usage = setup_future_usage
+          @transaction_verification_options = transaction_verification_options
         end
       end
 
